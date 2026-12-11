@@ -7,9 +7,10 @@
 // Used by the VM Checklist pages. Keep in sync with the FLOORS
 // constant at the top of backend\vm-checklist\Code.gs.
 var MPS_FLOORS = [
-  "<FLOOR 1>",
-  "<FLOOR 2>",
-  "<FLOOR 3>"
+  "Basement",
+  "Ground Floor",
+  "1st Floor",
+  "2nd Floor"
 ];
 
 // ── API web-app URLs ─────────────────────────────────────────
@@ -23,7 +24,7 @@ var CASH_API_URL = "https://script.google.com/macros/s/AKfycbxRDSj1tP4-SfIGFBAZt
 // Google Drive folder where VM photos are uploaded (must match the
 // folderId in backend\vm-checklist\Code.gs handlePhotoCore).
 // Used by vm-mrm-report.html ("Open Drive" button — hidden while placeholder).
-var MPS_PHOTO_FOLDER_URL = "PASTE_MP_PHOTO_FOLDER_URL_HERE";
+var MPS_PHOTO_FOLDER_URL = "https://drive.google.com/drive/folders/1auBJ8YTTO_M_Q0qIdRDWbrGkVd5o0zwt";
 
 // ── PINs and passwords ───────────────────────────────────────
 // Replace each value with your own. While a value still starts
