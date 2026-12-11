@@ -295,15 +295,19 @@ function renderChecklist() {
     : `<button class="btn-fill done-btn" disabled>✅ Submitted Today</button><button class="btn-fill secondary" onclick="goChecklist('overall')">Edit Submission</button>`;
   overallHtml += `</div>`;
 
+  // Floors as the backend reports them (same names it accepts); config list only as a fallback
+  const weekFloors = (d.floor_status && d.floor_status.length)
+    ? d.floor_status.map((s,i)=>({name:s.floor, icon:FLOOR_ICONS[i]||"🏬"}))
+    : FLOORS;
   let floorHtml="";
-  FLOORS.forEach(f => {
+  weekFloors.forEach(f => {
     const st=((d.floor_status||[]).find(s=>s.floor===f.name));
     const done=st&&st.done, score=done?st.score:null, date=done?formatDateShort(st.date):null;
     const submitted=st?(st.submitted||0):0, total=st?(st.total||0):0, partial=submitted>0&&!done;
     if (done) {
-      floorHtml += `<div class="floor-card done fade-in"><div class="floor-icon">${f.icon}</div><div class="floor-info"><div class="floor-name">${f.name}</div><div class="floor-meta">✅ Done on ${date}</div></div><div class="floor-right"><div class="floor-score">${score.toFixed(1)}<span>/5</span></div></div></div>`;
+      floorHtml += `<div class="floor-card done fade-in"><div class="floor-icon">${f.icon}</div><div class="floor-info"><div class="floor-name">${escHtml(f.name)}</div><div class="floor-meta">✅ Done on ${date}</div></div><div class="floor-right"><div class="floor-score">${score.toFixed(1)}<span>/5</span></div></div></div>`;
     } else {
-      floorHtml += `<div class="floor-card active-floor fade-in" onclick="goChecklist('floor','${f.name}')"><div class="floor-icon">${f.icon}</div><div class="floor-info"><div class="floor-name">${f.name}</div><div class="floor-meta">${partial?submitted+"/"+total+" pts done · Tap to continue":"Tap to fill this week's checklist"}</div></div><div class="floor-right">${partial?'<div style="font-size:13px;font-weight:600;color:var(--gold-d)">'+submitted+"/"+total+'</div>':'<div class="floor-arrow">›</div>'}</div></div>`;
+      floorHtml += `<div class="floor-card active-floor fade-in" onclick="goChecklist('floor',decodeURIComponent('${encodeURIComponent(f.name).replace(/'/g,"%27")}'))"><div class="floor-icon">${f.icon}</div><div class="floor-info"><div class="floor-name">${escHtml(f.name)}</div><div class="floor-meta">${partial?submitted+"/"+total+" pts done · Tap to continue":"Tap to fill this week's checklist"}</div></div><div class="floor-right">${partial?'<div style="font-size:13px;font-weight:600;color:var(--gold-d)">'+submitted+"/"+total+'</div>':'<div class="floor-arrow">›</div>'}</div></div>`;
     }
   });
 
@@ -312,13 +316,15 @@ function renderChecklist() {
     <div class="greeting fade-in">
       <div class="greeting-name">Hello, ${user.name}! 👋</div>
       <div class="greeting-date">${formatDate(d.date)}</div>
-      <div class="greeting-week">📅 This Week: ${doneCount}/5 floors done${5-doneCount>0?' · '+(5-doneCount)+' pending':' · All complete! 🎉'}</div>
+      <div class="greeting-week">📅 This Week: ${doneCount}/${weekFloors.length} floors done${weekFloors.length-doneCount>0?' · '+(weekFloors.length-doneCount)+' pending':' · All complete! 🎉'}</div>
     </div>
     <div class="section-title">Today's Overall</div>
     ${overallHtml}
     <div class="section-title">This Week's Floors</div>
     <div class="floor-grid">${floorHtml}</div>`;
 }
+
+function escHtml(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
 function goChecklist(type, floor) {
   sessionStorage.setItem("vm_checklist_type", type);
@@ -348,7 +354,7 @@ function renderToday() {
         <div class="score-badge ${d.overall_done?(isGood?'good':'warn'):'na'}">${d.overall_done?(isGood?'✅ On Track':'⚠️ Attention'):'📋 Not Submitted'}</div>
         <div class="score-meta">${formatDate(d.date)}</div>
       </div>
-      <div class="compliance-circle"><div class="compliance-val">${(d.floor_status||[]).filter(f=>f.done).length}/5</div><div class="compliance-label">Floors</div></div>
+      <div class="compliance-circle"><div class="compliance-val">${(d.floor_status||[]).filter(f=>f.done).length}/${(d.floor_status||[]).length}</div><div class="compliance-label">Floors</div></div>
     </div>`;
   if (d.overall_done && (d.aspect_scores||[]).length>0) {
     html += '<div class="card fade-in"><div class="card-title">📊 Aspect-wise Scores</div>';

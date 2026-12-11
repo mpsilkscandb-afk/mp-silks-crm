@@ -306,8 +306,8 @@ body{font-family:Cambria,Georgia,serif;background:var(--ivory);color:var(--ink);
 <script>
 const API = VM_API_URL;
 if(mpsIsPlaceholder(API)) mpsNotConnected();
-const PASSWORD = MP_REPORT_PASSWORD;
-const FLOORS   = MP_FLOORS;
+const PASSWORD = MPS_REPORT_PASSWORD;
+const FLOORS   = MPS_FLOORS;
 let _cb = 0, reportData = null;
 
 // ── AUTH ──────────────────────────────────────────────────────
@@ -666,8 +666,8 @@ function renderReport() {
   (function(){
     var box = document.getElementById("driveLinkBox");
     var lnk = document.getElementById("driveLinkBtn");
-    if(box && lnk && !mpsIsPlaceholder(MP_PHOTO_FOLDER_URL)){
-      lnk.href = MP_PHOTO_FOLDER_URL;
+    if(box && lnk && !mpsIsPlaceholder(MPS_PHOTO_FOLDER_URL)){
+      lnk.href = MPS_PHOTO_FOLDER_URL;
       box.style.display = "";
     }
   })();

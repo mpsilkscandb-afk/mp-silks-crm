@@ -256,7 +256,7 @@ function renderToday() {
       </div>
       <div>
         <div class="compliance-circle">
-          <div class="compliance-val">${(d.floor_status || []).filter(f => f.done).length}/5</div>
+          <div class="compliance-val">${(d.floor_status || []).filter(f => f.done).length}/${(d.floor_status || []).length}</div>
           <div class="compliance-label">Floors</div>
         </div>
       </div>
